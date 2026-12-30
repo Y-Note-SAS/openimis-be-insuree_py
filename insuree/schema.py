@@ -311,7 +311,7 @@ class Query(ExportableQueryMixin, graphene.ObjectType):
 
         return Insuree.objects.filter(
             Q(family=family),
-            *Insuree.filter_validity(**kwargs)
+            *filter_validity(**kwargs)
         ).order_by('-head', 'dob')
 
     def resolve_educations(self, info, **kwargs):
